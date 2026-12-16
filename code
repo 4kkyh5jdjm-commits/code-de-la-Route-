@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code de la Route - Entraînement 100% Gratuit</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #1e293b;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            max-width: 700px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        header {
+            background-color: #2563eb;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-bar {
+            background-color: #334155;
+            height: 8px;
+            width: 100%;
+        }
+
+        .progress-fill {
+            background-color: #38bdf8;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-body {
+            padding: 25px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .image-box {
+            background-color: #0f172a;
+            border-radius: 12px;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 2px solid #334155;
+            overflow: hidden;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background-color: #334155;
+            border: 2px solid #475569;
+            border-radius: 10px;
+            padding: 15px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #475569;
+        }
+
+        .option-btn.selected {
+            border-color: #38bdf8;
+            background-color: #0284c7;
+        }
+
+        .option-btn.correct {
+            border-color: #22c55e;
+            background-color: #15803d;
+        }
+
+        .option-btn.wrong {
+            border-color: #ef4444;
+            background-color: #b91c1c;
+        }
+
+        .letter-badge {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background-color: #0f172a;
+            border-left: 4px solid #38bdf8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background-color: #2563eb;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .result-screen {
+            text-align: center;
+            padding: 40px 25px;
+            display: none;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #2563eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🚦 Code de la Route - Gratuit</h1>
+    </header>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <!-- Écran du Quiz -->
+    <div class="quiz-body" id="quiz-screen">
+        <div class="question-header">
+            <span id="question-number">Question 1 / 5</span>
+            <span id="multi-hint">Une ou plusieurs réponses</span>
+        </div>
+
+        <div class="image-box" id="image-container">
+            <!-- L'image s'affiche ici -->
+        </div>
+
+        <div class="question-text" id="question-text">
+            Chargement de la question...
+        </div>
+
+        <div class="options-grid" id="options-container">
+            <!-- Les boutons A, B, C, D s'affichent ici -->
+        </div>
+
+        <div class="explanation" id="explanation-box"></div>
+
+        <button class="action-btn" id="submit-btn" onclick="handleAction()">Valider mes réponses</button>
+    </div>
+
+    <!-- Écran de Résultat -->
+    <div class="result-screen" id="result-screen">
+        <div class="score-circle" id="final-score">0/5</div>
+        <h2 id="result-message" style="margin-bottom: 10px;">Bien joué !</h2>
+        <p style="color: #94a3b8; margin-bottom: 25px;">Les questions seront mélangées si tu relances une partie.</p>
+        <button class="action-btn" onclick="startQuiz()">🔄 Nouvelle série aléatoire</button>
+    </div>
+</div>
+
+<script>
+    // BASE DE DONNÉES DES QUESTIONS
+    // Tu peux ajouter autant de questions que tu veux en copiant un bloc { ... }
+    const questionsDB = [
+        {
+            question: "À l'approche de ce panneau, que dois-je faire ?",
+            // Dessin intégré d'un panneau STOP
+            svg: `<svg width="160" height="160" viewBox="0 0 100 100">
+                    <polygon points="30,5 70,5 95,30 95,70 70,95 30,95 5,70 5,30" fill="#dc2626" stroke="white" stroke-width="3"/>
+                    <text x="50" y="58" font-family="Arial" font-weight="bold" font-size="24" fill="white" text-anchor="middle">STOP</text>
+                  </svg>`,
+            options: [
+                { letter: "A", text: "Marquer un arrêt absolu à la limite de la chaussée" },
+                { letter: "B", text: "Ralentir seulement s'il n'y a personne" },
+                { letter: "C", text: "Céder le passage à gauche et à droite" },
+                { letter: "D", text: "Klaxonner avant de passer" }
+            ],
+            correct: ["A", "C"], // Deux bonnes réponses !
+            explanation: "Le panneau STOP impose un arrêt absolu (les roues doivent être complètement immobilisées) et de céder le passage aux véhicules venant de gauche et de droite."
+        },
+        {
+            question: "Ce feu passe au jaune fixe. Quelle est la bonne attitude ?",
+            // Dessin intégré d'un feu tricolore jaune
+            svg: `<svg width="100" height="180" viewBox="0 0 60 120">
+                    <rect x="10" y="5" width="40" height="110" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                    <circle cx="30" cy="25" r="12" fill="#450a0a"/>
+                    <circle cx="30" cy="60" r="12" fill="#facc15"/>
+                    <circle cx="30" cy="95" r="12" fill="#052e16"/>
+                  </svg>`,
+            options: [
+                { letter: "A", text: "J'accélère pour passer avant le rouge" },
+                { letter: "B", text: "Je m'arrête si je peux le faire en sécurité" },
+                { letter: "C", text: "Je passe uniquement si un véhicule me colle de trop près" },
+                { letter: "D", text: "Je m'arrête dans tous les cas, même en pilant" }
+            ],
+            correct: ["B", "C"], // Deux bonnes réponses !
+            explanation: "Le feu jaune annonce le feu rouge. Il faut s'arrêter, sauf si l'arrêt présente un danger (par exemple si une voiture vous colle de très près derrière)."
+        },
+        {
+            question: "Ce panneau indique :",
+            // Dessin intégré d'un sens interdit
+            svg: `<svg width="160" height="160" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#dc2626" stroke="white" stroke-width="3"/>
+                    <rect x="18" y="42" width="64" height="16" fill="white"/>
+                  </svg>`,
+            options: [
+                { letter: "A", text: "Une rue à sens interdit" },
+                { letter: "B", text: "Une interdiction de stationner" },
+                { letter: "C", text: "Une voie sans issue" },
+                { letter: "D", text: "Une route barrée pour travaux" }
+            ],
+            correct: ["A"], // Une seule bonne réponse
+            explanation: "Ce panneau rond rouge avec une barre blanche horizontale signifie 'Sens interdit à tout véhicule'."
+        },
+        {
+            question: "En tant que jeune conducteur (permis probatoire), quelle est ma vitesse maximale sur autoroute par temps sec ?",
+            // Dessin intégré d'un panneau limitation 110
+            svg: `<svg width="160" height="160" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="white" stroke="#dc2626" stroke-width="10"/>
+                    <text x="50" y="60" font-family="Arial" font-weight="bold" font-size="30" fill="#0f172a" text-anchor="middle">110</text>
+                  </svg>`,
+            options: [
+                { letter: "A", text: "130 km/h" },
+                { letter: "B", text: "110 km/h" },
+                { letter: "C", text: "100 km/h" },
+                { letter: "D", text: "90 km/h" }
+            ],
+            correct: ["B"],
+            explanation: "En période probatoire, la vitesse maximale sur autoroute est limitée à 110 km/h au lieu de 130 km/h."
+        },
+        {
+            question: "Sur autoroute, la bande d'arrêt d'urgence sert à :",
+            // Dessin simple route + BAU
+            svg: `<svg width="240" height="140" viewBox="0 0 240 140">
+                    <rect x="0" y="0" width="240" height="140" fill="#334155"/>
+                    <line x1="60" y1="0" x2="60" y2="140" stroke="white" stroke-width="4" stroke-dasharray="20,10"/>
+                    <line x1="150" y1="0" x2="150" y2="140" stroke="white" stroke-width="3" stroke-dasharray="10,15"/>
+                    <text x="30" y="75" font-family="Arial" font-size="12" fill="#facc15" text-anchor="middle" transform="rotate(-90 30,75)">B.A.U</text>
+                  </svg>`,
+            options: [
+                { letter: "A", text: "Doubler en cas d'embouteillage" },
+                { letter: "B", text: "S'arrêter en cas de panne grave ou malaise" },
+                { letter: "C", text: "Passer un appel téléphonique" },
+                { letter: "D", text: "Laisser passer les véhicules d'urgence (pompiers, SAMU)" }
+            ],
+            correct: ["B", "D"],
+            explanation: "La bande d'arrêt d'urgence est strictement réservée aux pannes, malaises ou aux véhicules prioritaires. Téléphoner dessus est interdit et très dangereux."
+        }
+    ];
+
+    let shuffledQuestions = [];
+    let currentIndex = 0;
+    let selectedAnswers = [];
+    let score = 0;
+    let isAnswered = false;
+
+    // Fonction pour mélanger un tableau (Algorithme de Fisher-Yates)
+    function shuffleArray(array) {
+        const copy = [...array];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function startQuiz() {
+        shuffledQuestions = shuffleArray(questionsDB);
+        currentIndex = 0;
+        score = 0;
+        document.getElementById("result-screen").style.display = "none";
+        document.getElementById("quiz-screen").style.display = "block";
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        isAnswered = false;
+        selectedAnswers = [];
+        const q = shuffledQuestions[currentIndex];
+
+        // Mise à jour barre de progression et numéro
+        document.getElementById("question-number").innerText = `Question ${currentIndex + 1} / ${shuffledQuestions.length}`;
+        const progressPercent = ((currentIndex) / shuffledQuestions.length) * 100;
+        document.getElementById("progress").style.width = `${progressPercent}%`;
+
+        // Affichage image (SVG ou image classique si tu ajoutes une propriété 'img')
+        const imgContainer = document.getElementById("image-container");
+        if (q.img) {
+            imgContainer.innerHTML = `<img src="${q.img}" alt="Situation de conduite">`;
+        } else {
+            imgContainer.innerHTML = q.svg;
+        }
+
+        // Texte de la question
+        document.getElementById("question-text").innerText = q.question;
+
+        // Cacher l'explication
+        const expBox = document.getElementById("explanation-box");
+        expBox.style.display = "none";
+
+        // Boutons A, B, C, D
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        q.options.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.id = `btn-${opt.letter}`;
+            btn.innerHTML = `<span class="letter-badge">${opt.letter}</span> <span>${opt.text}</span>`;
+            btn.onclick = () => toggleOption(opt.letter);
+            optionsContainer.appendChild(btn);
+        });
+
+        document.getElementById("submit-btn").innerText = "Valider mes réponses";
+    }
+
+    function toggleOption(letter) {
+        if (isAnswered) return; // Bloque le clic après validation
+
+        const btn = document.getElementById(`btn-${letter}`);
+        if (selectedAnswers.includes(letter)) {
+            selectedAnswers = selectedAnswers.filter(item => item !== letter);
+            btn.classList.remove("selected");
+        } else {
+            selectedAnswers.push(letter);
+            btn.classList.add("selected");
+        }
+    }
+
+    function handleAction() {
+        if (!isAnswered) {
+            if (selectedAnswers.length === 0) {
+                alert("Sélectionne au moins une réponse (A, B, C ou D) avant de valider !");
+                return;
+            }
+            validateAnswer();
+        } else {
+            currentIndex++;
+            if (currentIndex < shuffledQuestions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+    }
+
+    function validateAnswer() {
+        isAnswered = true;
+        const q = shuffledQuestions[currentIndex];
+
+        // Vérifier si les tableaux correspondent exactement
+        const sortedSelected = [...selectedAnswers].sort();
+        const sortedCorrect = [...q.correct].sort();
+        const isCorrect = JSON.stringify(sortedSelected) === JSON.stringify(sortedCorrect);
+
+        if (isCorrect) score++;
+
+        // Colorier les boutons
+        q.options.forEach(opt => {
+            const btn = document.getElementById(`btn-${opt.letter}`);
+            btn.disabled = true;
+            btn.classList.remove("selected");
+
+            if (q.correct.includes(opt.letter)) {
+                btn.classList.add("correct");
+            } else if (selectedAnswers.includes(opt.letter)) {
+                btn.classList.add("wrong");
+            }
+        });
+
+        // Afficher l'explication
+        const expBox = document.getElementById("explanation-box");
+        expBox.innerHTML = `<strong>${isCorrect ? "✅ Bonne réponse !" : "❌ Mauvaise réponse."}</strong><br>${q.explanation}`;
+        expBox.style.display = "block";
+
+        // Changer le texte du bouton principal
+        const submitBtn = document.getElementById("submit-btn");
+        submitBtn.innerText = (currentIndex + 1 < shuffledQuestions.length) ? "Question suivante ➡️" : "Voir mon score 🏆";
+    }
+
+    function showResults() {
+        document.getElementById("progress").style.width = "100%";
+        document.getElementById("quiz-screen").style.display = "none";
+        document.getElementById("result-screen").style.display = "block";
+
+        document.getElementById("final-score").innerText = `${score}/${shuffledQuestions.length}`;
+        const msg = document.getElementById("result-message");
+        
+        if (score === shuffledQuestions.length) {
+            msg.innerText = "Sans faute ! Tu es prêt pour l'examen ! 🚗💨";
+        } else if (score >= shuffledQuestions.length / 2) {
+            msg.innerText = "Pas mal ! Continue à t'entraîner.";
+        } else {
+            msg.innerText = "Il faut encore réviser un peu, relance une série !";
+        }
+    }
+
+    // Lancer le jeu au chargement de la page
+    startQuiz();
+</script>
+
+</body>
+</html>
