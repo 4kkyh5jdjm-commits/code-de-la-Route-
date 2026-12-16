@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code de la Route - 100% Gratuit</title>
+    <title>Code de la Route 100% Gratuit - Fait à la main</title>
     <style>
         * {
             box-sizing: border-box;
@@ -25,8 +25,8 @@
         .container {
             background-color: #1e293b;
             border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-            max-width: 760px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+            max-width: 780px;
             width: 100%;
             overflow: hidden;
             border: 1px solid #334155;
@@ -34,21 +34,29 @@
 
         header {
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            padding: 18px 20px;
+            padding: 18px 22px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         header h1 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
         }
 
-        .theme-badge {
-            background-color: rgba(255, 255, 255, 0.2);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+        .header-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: rgba(255, 255, 255, 0.18);
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.82rem;
             font-weight: bold;
         }
 
@@ -65,60 +73,62 @@
             transition: width 0.3s ease;
         }
 
-        .quiz-body {
-            padding: 25px;
+        .intro-strip {
+            background-color: #0f172a;
+            padding: 14px 22px;
+            border-bottom: 1px solid #334155;
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            line-height: 1.45;
         }
 
-        .question-header {
+        .intro-strip strong {
+            color: #38bdf8;
+        }
+
+        .quiz-body {
+            padding: 24px;
+        }
+
+        .question-meta {
             display: flex;
             justify-content: space-between;
-            color: #94a3b8;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
-
-        .image-box {
-            background-color: #0f172a;
-            border-radius: 12px;
-            height: 280px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
-            margin-bottom: 20px;
-            border: 2px solid #334155;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .fallback-visual {
-            text-align: center;
-            padding: 20px;
-        }
-
-        .fallback-icon {
-            font-size: 4.5rem;
-            margin-bottom: 10px;
-        }
-
-        .fallback-label {
             color: #94a3b8;
-            font-size: 1rem;
+            font-size: 0.88rem;
             font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            margin-bottom: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .topic-tag {
+            background-color: #0f172a;
+            color: #38bdf8;
+            border: 1px solid #334155;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+        }
+
+        .question-box {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .question-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
         }
 
         .question-text {
-            font-size: 1.15rem;
-            margin-bottom: 20px;
+            font-size: 1.12rem;
             line-height: 1.5;
             font-weight: 500;
         }
@@ -130,12 +140,9 @@
             margin-bottom: 20px;
         }
 
-        @media (max-width: 550px) {
+        @media (max-width: 580px) {
             .options-grid {
                 grid-template-columns: 1fr;
-            }
-            .image-box {
-                height: 200px;
             }
         }
 
@@ -144,13 +151,13 @@
             border: 2px solid #475569;
             border-radius: 10px;
             padding: 14px;
-            color: white;
-            font-size: 0.98rem;
+            color: #f8fafc;
+            font-size: 0.96rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 12px;
-            transition: all 0.2s;
+            transition: all 0.18s ease;
             text-align: left;
         }
 
@@ -199,7 +206,7 @@
             border-radius: 10px;
             background-color: #2563eb;
             color: white;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             font-weight: bold;
             cursor: pointer;
             transition: background 0.2s;
@@ -209,24 +216,95 @@
             background-color: #1d4ed8;
         }
 
-        .result-screen {
+        .checkpoint-screen, .result-screen {
             text-align: center;
-            padding: 40px 25px;
+            padding: 36px 24px;
             display: none;
         }
 
+        .checkpoint-screen h2, .result-screen h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .checkpoint-screen p, .result-screen p {
+            color: #cbd5e1;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .checkpoint-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-continue {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 10px;
+            background-color: #16a34a;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-continue:hover {
+            background-color: #15803d;
+        }
+
+        .btn-stop {
+            padding: 14px 24px;
+            border: 2px solid #64748b;
+            border-radius: 10px;
+            background-color: #334155;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-stop:hover {
+            background-color: #475569;
+        }
+
         .score-circle {
-            width: 130px;
-            height: 130px;
+            width: 132px;
+            height: 132px;
             border-radius: 50%;
             background-color: #2563eb;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: bold;
             margin: 0 auto 20px;
             border: 4px solid #38bdf8;
+        }
+
+        footer {
+            background-color: #0f172a;
+            border-top: 1px solid #334155;
+            padding: 14px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        footer a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -234,23 +312,33 @@
 
 <div class="container">
     <header>
-        <h1>🚦 Code de la Route Gratuit</h1>
-        <span class="theme-badge" id="theme-badge">Thème</span>
+        <h1>🚦 Code de la Route - 100% Gratuit</h1>
+        <div class="header-badges">
+            <span class="badge">Fait à la main</span>
+            <span class="badge" id="answered-counter">0 répondues</span>
+        </div>
     </header>
+
     <div class="progress-bar">
         <div class="progress-fill" id="progress"></div>
     </div>
 
+    <div class="intro-strip">
+        <strong>À quoi ça sert :</strong> réviser tout le Code de la route gratuitement avec des questions aléatoires (A, B, C, D, une ou plusieurs bonnes réponses) et une pause tous les 10 questions pour choisir si tu continues ou si tu arrêtes.
+    </div>
+
     <!-- Écran du Quiz -->
     <div class="quiz-body" id="quiz-screen">
-        <div class="question-header">
-            <span id="question-number">Question 1 / 20</span>
-            <span>Une ou plusieurs réponses</span>
+        <div class="question-meta">
+            <span id="question-step">Question 1</span>
+            <span class="topic-tag" id="question-topic">Thème</span>
+            <span>Choix A, B, C, D</span>
         </div>
 
-        <div class="image-box" id="image-container"></div>
-
-        <div class="question-text" id="question-text"></div>
+        <div class="question-box">
+            <div class="question-icon" id="question-icon">🚗</div>
+            <div class="question-text" id="question-text"></div>
+        </div>
 
         <div class="options-grid" id="options-container"></div>
 
@@ -259,81 +347,77 @@
         <button class="action-btn" id="submit-btn" onclick="handleAction()">Valider mes réponses</button>
     </div>
 
+    <!-- Écran de pause toutes les 10 questions -->
+    <div class="checkpoint-screen" id="checkpoint-screen">
+        <h2 id="checkpoint-title">Palier de 10 questions atteint !</h2>
+        <p id="checkpoint-desc"></p>
+        <div class="checkpoint-actions">
+            <button class="btn-continue" onclick="continueQuiz()">Continuer la suite aléatoire ➡️</button>
+            <button class="btn-stop" onclick="showResults()">Arrêter et voir mon bilan 🏁</button>
+        </div>
+    </div>
+
     <!-- Écran de Résultat -->
     <div class="result-screen" id="result-screen">
-        <div class="score-circle" id="final-score">0/20</div>
-        <h2 id="result-message" style="margin-bottom: 10px;"></h2>
-        <p style="color: #94a3b8; margin-bottom: 25px;">Les questions sont mélangées aléatoirement à chaque nouvelle série.</p>
-        <button class="action-btn" onclick="startQuiz()">🔄 Recommencer une série aléatoire</button>
+        <div class="score-circle" id="final-score">0/0</div>
+        <h2 id="result-message"></h2>
+        <p id="result-detail"></p>
+        <button class="action-btn" onclick="startNewSession()">🔄 Nouvelle série 100 % aléatoire</button>
     </div>
+
+    <footer>
+        <span>Créé par Gabin</span>
+        <a href="https://www.youtube.com/@YTBN14" target="_blank" rel="noopener noreferrer">▶ Chaîne YouTube : YTBN14</a>
+    </footer>
 </div>
 
 <script>
-    // BASE DE DONNÉES COMPLÈTE (10 THÈMES OFFICIELS DU CODE DE LA ROUTE)
+    // Base complète couvrant les 10 thèmes officiels du Code de la route
     const questionsDB = [
-        // --- LES 4 SITUATIONS AVEC TES PHOTOS GÉNÉRÉES ---
+        // 1. La circulation routière
         {
-            theme: "Circulation",
-            img: "stop.jpg",
+            theme: "Circulation routière",
             icon: "🛑",
-            question: "À cette intersection avec panneau STOP, que dois-je faire ?",
+            question: "À l'approche d'un panneau STOP, que dois-je faire ?",
             options: [
-                { letter: "A", text: "Marquer un arrêt absolu à la limite de la ligne blanche" },
-                { letter: "B", text: "Ralentir seulement s'il n'y a personne" },
-                { letter: "C", text: "Céder le passage à gauche et à droite" },
+                { letter: "A", text: "Marquer un arrêt complet à la limite de la chaussée" },
+                { letter: "B", text: "Ralentir seulement s'il y a une voiture à gauche" },
+                { letter: "C", text: "Céder le passage aux véhicules venant de gauche et de droite" },
                 { letter: "D", text: "M'arrêter uniquement à hauteur du panneau" }
             ],
             correct: ["A", "C"],
-            explanation: "Le panneau STOP impose l'immobilisation complète des roues à la ligne blanche transversale, puis de céder le passage à gauche et à droite."
+            explanation: "Le STOP impose l'arrêt absolu (roues immobilisées) et de céder le passage à gauche et à droite."
         },
         {
-            theme: "Circulation",
-            img: "feu-jaune.jpg",
+            theme: "Circulation routière",
             icon: "🚦",
             question: "Le feu passe au jaune fixe devant moi. Quelle est la bonne attitude ?",
             options: [
-                { letter: "A", text: "J'accélère pour franchir le carrefour avant le rouge" },
+                { letter: "A", text: "J'accélère pour passer avant le rouge" },
                 { letter: "B", text: "Je m'arrête si je peux le faire en sécurité" },
-                { letter: "C", text: "Je passe uniquement si un véhicule me suit de trop près" },
-                { letter: "D", text: "Je pile brusquement quoi qu'il arrive" }
+                { letter: "C", text: "Je passe uniquement si un véhicule me suit de très près" },
+                { letter: "D", text: "Je pile dans tous les cas" }
             ],
             correct: ["B", "C"],
-            explanation: "Le feu jaune annonce le rouge. L'arrêt est obligatoire sauf s'il présente un danger (par exemple un véhicule qui vous colle de trop près)."
+            explanation: "Le feu jaune annonce le rouge : l'arrêt est obligatoire sauf si l'arrêter présente un danger (ex. véhicule collé derrière)."
         },
         {
-            theme: "Circulation",
-            img: "rond-point.jpg",
+            theme: "Circulation routière",
             icon: "🔄",
-            question: "J'aborde ce carrefour à sens giratoire. Quelle est la règle ?",
+            question: "Sur un carrefour à sens giratoire avec cédez-le-passage à l'entrée, qui a la priorité ?",
             options: [
-                { letter: "A", text: "J'ai la priorité sur les véhicules déjà engagés" },
-                { letter: "B", text: "Je cède le passage aux usagers venant de ma gauche" },
-                { letter: "C", text: "Je dois marquer un arrêt obligatoire même s'il n'y a personne" },
-                { letter: "D", text: "Je mets mon clignotant à gauche si je vais tout droit" }
+                { letter: "A", text: "Les véhicules qui entrent dans le giratoire" },
+                { letter: "B", text: "Les véhicules déjà engagés sur l'anneau (venant de gauche)" },
+                { letter: "C", text: "Uniquement les poids lourds" },
+                { letter: "D", text: "Le premier arrivé sans regarder" }
             ],
             correct: ["B"],
-            explanation: "Avec le panneau 'Cédez le passage' à l'entrée d'un sens giratoire, la priorité appartient aux véhicules déjà engagés sur l'anneau (venant de la gauche)."
+            explanation: "Avec un cédez-le-passage à l'entrée, la priorité revient aux usagers déjà engagés sur l'anneau."
         },
         {
-            theme: "Autres usagers",
-            img: "pieton.jpg",
-            icon: "🚶",
-            question: "Ce piéton attend au bord du trottoir devant le passage piéton :",
-            options: [
-                { letter: "A", text: "Je passe avant lui car il n'est pas encore sur la chaussée" },
-                { letter: "B", text: "Je ralentis et je m'arrête pour le laisser traverser" },
-                { letter: "C", text: "Je klaxonne pour lui signaler mon arrivée" },
-                { letter: "D", text: "Je risque un retrait de 6 points si je ne lui cède pas le passage" }
-            ],
-            correct: ["B", "D"],
-            explanation: "Dès qu'un piéton manifeste l'intention de traverser, le conducteur doit lui céder le passage. Le non-respect entraîne un retrait de 6 points."
-        },
-
-        // --- THÈME 1 : LA CIRCULATION ROUTIÈRE ---
-        {
-            theme: "Circulation",
+            theme: "Circulation routière",
             icon: "↔️",
-            question: "Sur une route à double sens sans panneau particulier, quelle est la vitesse maximale autorisée hors agglomération ?",
+            question: "Sur une route à double sens sans terre-plein central, quelle est la vitesse maximale hors agglomération ?",
             options: [
                 { letter: "A", text: "80 km/h" },
                 { letter: "B", text: "90 km/h" },
@@ -341,12 +425,12 @@
                 { letter: "D", text: "110 km/h" }
             ],
             correct: ["A"],
-            explanation: "Depuis 2018, la vitesse maximale sur les routes bidirectionnelles sans séparateur central est limitée à 80 km/h (sauf dérogation locale signalée à 90 km/h)."
+            explanation: "Hors agglomération, sur route bidirectionnelle sans séparateur central, la limite générale est de 80 km/h."
         },
         {
-            theme: "Circulation",
+            theme: "Circulation routière",
             icon: "🌧️",
-            question: "Par temps de pluie, quelle est la vitesse maximale sur autoroute ?",
+            question: "Par temps de pluie, quelle est la vitesse maximale autorisée sur autoroute ?",
             options: [
                 { letter: "A", text: "130 km/h" },
                 { letter: "B", text: "110 km/h" },
@@ -354,56 +438,597 @@
                 { letter: "D", text: "90 km/h" }
             ],
             correct: ["B"],
-            explanation: "En cas de pluie ou de précipitations, la vitesse sur autoroute est abaissée de 130 km/h à 110 km/h pour tous les conducteurs."
+            explanation: "Sous la pluie, la vitesse maximale sur autoroute passe de 130 km/h à 110 km/h."
+        },
+        {
+            theme: "Circulation routière",
+            icon: "🏙️",
+            question: "Quelle est la vitesse maximale générale en agglomération ?",
+            options: [
+                { letter: "A", text: "30 km/h" },
+                { letter: "B", text: "50 km/h" },
+                { letter: "C", text: "70 km/h" },
+                { letter: "D", text: "40 km/h" }
+            ],
+            correct: ["B"],
+            explanation: "En agglomération, la vitesse maximale générale est de 50 km/h (sauf zones 30, zones de rencontre ou axes spécifiques)."
+        },
+        {
+            theme: "Circulation routière",
+            icon: "➡️",
+            question: "À une intersection sans signalisation particulière, quelle règle s'applique ?",
+            options: [
+                { letter: "A", text: "Priorité à gauche" },
+                { letter: "B", text: "Priorité à droite" },
+                { letter: "C", text: "Le véhicule le plus rapide passe" },
+                { letter: "D", text: "Arrêt obligatoire dans tous les cas" }
+            ],
+            correct: ["B"],
+            explanation: "En l'absence de panneau ou de feu, la priorité à droite s'applique."
         },
 
-        // --- THÈME 2 : LE CONDUCTEUR ---
+        // 2. Le conducteur
         {
-            theme: "Conducteur",
+            theme: "Le conducteur",
             icon: "🍷",
-            question: "Quel est le taux d'alcoolémie maximal autorisé pour un jeune conducteur en permis probatoire ?",
+            question: "Quel est le taux d'alcoolémie maximal autorisé en permis probatoire ?",
             options: [
                 { letter: "A", text: "0,5 g/L de sang" },
-                { letter: "B", text: "0,2 g/L de sang (soit 0 verre)" },
+                { letter: "B", text: "0,2 g/L de sang (0 verre)" },
                 { letter: "C", text: "0,8 g/L de sang" },
-                { letter: "D", text: "0,1 g/L de sang" }
+                { letter: "D", text: "0,3 g/L de sang" }
             ],
             correct: ["B"],
-            explanation: "En permis probatoire, la limite est fixée à 0,2 g/L de sang (0,10 mg/L d'air expiré), ce qui correspond à zéro verre d'alcool."
+            explanation: "En période probatoire, la limite est de 0,2 g/L de sang, soit zéro verre d'alcool."
         },
         {
-            theme: "Conducteur",
+            theme: "Le conducteur",
             icon: "📱",
-            question: "Tenir son téléphone en main en conduisant entraîne :",
+            question: "Tenir son téléphone en main au volant est sanctionné par :",
             options: [
-                { letter: "A", text: "Un retrait de 3 points sur le permis" },
+                { letter: "A", text: "Un retrait de 3 points" },
                 { letter: "B", text: "Une amende forfaitaire de 135 €" },
-                { letter: "C", text: "Un retrait de 1 point uniquement" },
-                { letter: "D", text: "Aucune sanction si je suis arrêté à un feu rouge" }
+                { letter: "C", text: "Un simple avertissement verbal" },
+                { letter: "D", text: "Aucune sanction si on est à l'arrêt au feu" }
             ],
             correct: ["A", "B"],
-            explanation: "L'usage du téléphone tenu en main au volant (même à l'arrêt dans la circulation ou au feu rouge) est sanctionné de 3 points et 135 € d'amende."
+            explanation: "L'usage d'un téléphone tenu en main en conduisant entraîne 3 points en moins et 135 € d'amende, y compris à l'arrêt dans la circulation."
         },
         {
-            theme: "Conducteur",
+            theme: "Le conducteur",
             icon: "📏",
-            question: "À 90 km/h, quelle est approximativement la distance d'arrêt sur route sèche ?",
+            question: "À 90 km/h sur route sèche, quelle est environ la distance d'arrêt ?",
             options: [
-                { letter: "A", text: "Environ 45 mètres" },
-                { letter: "B", text: "Environ 81 mètres" },
-                { letter: "C", text: "Environ 120 mètres" },
-                { letter: "D", text: "Environ 25 mètres" }
+                { letter: "A", text: "Environ 45 m" },
+                { letter: "B", text: "Environ 81 m" },
+                { letter: "C", text: "Environ 120 m" },
+                { letter: "D", text: "Environ 30 m" }
             ],
             correct: ["B"],
-            explanation: "Calcul rapide : on multiplie le chiffre des dizaines par lui-même : 9 x 9 = 81 mètres (distance de réaction + distance de freinage)."
+            explanation: "Calcul rapide : 9 x 9 = 81 mètres (temps de réaction d'environ 1 seconde + distance de freinage)."
+        },
+        {
+            theme: "Le conducteur",
+            icon: "😴",
+            question: "Que faire sur autoroute en cas de fatigue ou de somnolence ?",
+            options: [
+                { letter: "A", text: "Ouvrir la fenêtre et monter la musique" },
+                { letter: "B", text: "S'arrêter sur la prochaine aire et faire une pause d'au moins 15 à 20 minutes" },
+                { letter: "C", text: "Accélérer pour arriver plus vite" },
+                { letter: "D", text: "S'arrêter sur la bande d'arrêt d'urgence" }
+            ],
+            correct: ["B"],
+            explanation: "La seule solution efficace contre la fatigue au volant est de s'arrêter sur une aire pour se reposer (15-20 min de sieste si besoin)."
+        },
+        {
+            theme: "Le conducteur",
+            icon: "💊",
+            question: "Certains médicaments ou stupéfiants peuvent :",
+            options: [
+                { letter: "A", text: "Allonger le temps de réaction" },
+                { letter: "B", text: "Modifier l'appréciation des distances et de la vitesse" },
+                { letter: "C", text: "Améliorer la vigilance de nuit" },
+                { letter: "D", text: "N'avoir aucun effet si on conduit lentement" }
+            ],
+            correct: ["A", "B"],
+            explanation: "Les stupéfiants et certains médicaments altèrent fortement la vigilance, les réflexes et la perception des risques."
         },
 
-        // --- THÈME 3 : LA ROUTE ---
+        // 3. La route
         {
-            theme: "La Route",
+            theme: "La route",
             icon: "🌫️",
-            question: "Par temps de brouillard épais (visibilité inférieure à 50 mètres), quelle est la vitesse maximale partout (même sur autoroute) ?",
+            question: "Par brouillard (visibilité inférieure à 50 m), quelle est la vitesse maximale ?",
             options: [
                 { letter: "A", text: "90 km/h" },
                 { letter: "B", text: "70 km/h" },
-                { letter: "
+                { letter: "C", text: "50 km/h" },
+                { letter: "D", text: "30 km/h" }
+            ],
+            correct: ["C"],
+            explanation: "Quand la visibilité est inférieure à 50 mètres, la vitesse maximale est limitée à 50 km/h partout, autoroute comprise."
+        },
+        {
+            theme: "La route",
+            icon: "🛣️",
+            question: "Sur autoroute, combien de traits de bande d'arrêt d'urgence laissent environ la distance de sécurité ?",
+            options: [
+                { letter: "A", text: "1 trait" },
+                { letter: "B", text: "2 traits" },
+                { letter: "C", text: "3 traits" },
+                { letter: "D", text: "4 traits" }
+            ],
+            correct: ["B"],
+            explanation: "Deux traits de bande d'arrêt d'urgence représentent environ 90 à 100 mètres, soit la distance de sécurité conseillée à haute vitesse."
+        },
+        {
+            theme: "La route",
+            icon: "🚧",
+            question: "Une ligne continue sur la chaussée signifie :",
+            options: [
+                { letter: "A", text: "Interdiction de la franchir ou de la chevaucher" },
+                { letter: "B", text: "Possibilité de dépasser un vélo" },
+                { letter: "C", text: "Possibilité de faire demi-tour" },
+                { letter: "D", text: "Stationnement autorisé" }
+            ],
+            correct: ["A"],
+            explanation: "Il est interdit de franchir ou de chevaucher une ligne continue (sauf contournement d'un obstacle ou usager lent dans des cas très précis prévus par le Code)."
+        },
+        {
+            theme: "La route",
+            icon: "❄️",
+            question: "Sur une chaussée verglacée ou enneigée :",
+            options: [
+                { letter: "A", text: "Les distances de freinage sont multipliées" },
+                { letter: "B", text: "Il faut éviter les coups de volant et freinages brusques" },
+                { letter: "C", text: "On peut garder les mêmes distances de sécurité que sur route sèche" },
+                { letter: "D", text: "Il faut utiliser le régulateur de vitesse" }
+            ],
+            correct: ["A", "B"],
+            explanation: "L'adhérence chute fortement sur le verglas ou la neige : il faut rouler souplement, anticiper et augmenter les distances."
+        },
+
+        // 4. Les autres usagers
+        {
+            theme: "Les autres usagers",
+            icon: "🚶",
+            question: "Un piéton s'apprête à traverser sur un passage piéton :",
+            options: [
+                { letter: "A", text: "Je dois lui céder le passage" },
+                { letter: "B", text: "Je passe avant lui s'il n'est pas encore sur la route" },
+                { letter: "C", text: "Le refus de priorité peut entraîner un retrait de 6 points" },
+                { letter: "D", text: "Je klaxonne pour qu'il attende" }
+            ],
+            correct: ["A", "C"],
+            explanation: "Tout piéton engagé ou manifestant l'intention de traverser est prioritaire ; le non-respect coûte jusqu'à 6 points."
+        },
+        {
+            theme: "Les autres usagers",
+            icon: "🚲",
+            question: "Quelle distance latérale minimale doit-on laisser en dépassant un cycliste ?",
+            options: [
+                { letter: "A", text: "1 mètre en agglomération" },
+                { letter: "B", text: "1,50 mètre hors agglomération" },
+                { letter: "C", text: "0,50 mètre partout" },
+                { letter: "D", text: "2 mètres hors agglomération" }
+            ],
+            correct: ["A", "B"],
+            explanation: "La distance latérale minimale est d'au moins 1 m en ville et 1,50 m hors agglomération."
+        },
+        {
+            theme: "Les autres usagers",
+            icon: "🚛",
+            question: "Où se situent les angles morts d'un poids lourd ?",
+            options: [
+                { letter: "A", text: "À l'avant du véhicule" },
+                { letter: "B", text: "Sur les côtés (notamment à droite)" },
+                { letter: "C", text: "À l'arrière du véhicule" },
+                { letter: "D", text: "Nulle part grâce aux rétroviseurs" }
+            ],
+            correct: ["A", "B", "C"],
+            explanation: "Un poids lourd a des angles morts devant, derrière et sur les côtés : évitez de rester longtemps dans ces zones."
+        },
+        {
+            theme: "Les autres usagers",
+            icon: "🏍️",
+            question: "À l'approche d'un motard ou d'un cycliste, je dois particulièrement :",
+            options: [
+                { letter: "A", text: "Contrôler mes angles morts avant de tourner ou de changer de voie" },
+                { letter: "B", text: "Coller son pare-chocs pour le pousser" },
+                { letter: "C", text: "Tenir compte de sa plus grande vulnérabilité" },
+                { letter: "D", text: "Ne pas mettre mon clignotant" }
+            ],
+            correct: ["A", "C"],
+            explanation: "Les deux-roues sont plus vulnérables et parfois moins visibles : contrôles visuels et clignotants sont indispensables."
+        },
+
+        // 5. Notions diverses
+        {
+            theme: "Notions diverses",
+            icon: "📄",
+            question: "Quels documents faut-il pouvoir présenter lors d'un contrôle routier ?",
+            options: [
+                { letter: "A", text: "Le permis de conduire" },
+                { letter: "B", text: "Le certificat d'immatriculation (carte grise)" },
+                { letter: "C", text: "La facture d'achat de la voiture" },
+                { letter: "D", text: "Un ticket de péage" }
+            ],
+            correct: ["A", "B"],
+            explanation: "Le permis de conduire et le certificat d'immatriculation sont les documents de base exigés lors d'un contrôle."
+        },
+        {
+            theme: "Notions diverses",
+            icon: "🔰",
+            question: "Quelle est la durée de la période probatoire après une conduite accompagnée (AAC) ?",
+            options: [
+                { letter: "A", text: "1 an" },
+                { letter: "B", text: "2 ans" },
+                { letter: "C", text: "3 ans" },
+                { letter: "D", text: "5 ans" }
+            ],
+            correct: ["B"],
+            explanation: "La période probatoire est de 2 ans avec la conduite accompagnée (contre 3 ans sans)."
+        },
+        {
+            theme: "Notions diverses",
+            icon: "🚨",
+            question: "À l'approche d'un véhicule d'intérêt général prioritaire avec gyrophare et sirène :",
+            options: [
+                { letter: "A", text: "Je facilite son passage en me rangeant si besoin" },
+                { letter: "B", text: "Je m'arrête au milieu de la voie sans bouger" },
+                { letter: "C", text: "J'accélère pour rester devant lui" },
+                { letter: "D", text: "J'ignore la sirène" }
+            ],
+            correct: ["A"],
+            explanation: "Il faut faciliter le passage des véhicules prioritaires en serrant à droite ou en dégagent la voie en sécurité."
+        },
+
+        // 6. Les premiers secours
+        {
+            theme: "Premiers secours",
+            icon: "🚑",
+            question: "Face à un accident de la route, quel est le bon ordre d'action ?",
+            options: [
+                { letter: "A", text: "Protéger, Alerter, Secourir" },
+                { letter: "B", text: "Secourir, Alerter, Protéger" },
+                { letter: "C", text: "Alerter, Protéger, Secourir" },
+                { letter: "D", text: "Déplacer tous les blessés sur le bas-côté" }
+            ],
+            correct: ["A"],
+            explanation: "On protège d'abord pour éviter un sur-accident, on alerte les secours (112, 15, 18), puis on porte secours sans déplacer sauf danger vital immédiat."
+        },
+        {
+            theme: "Premiers secours",
+            icon: "📞",
+            question: "Quels numéros d'urgence peut-on appeler en France en cas d'accident ?",
+            options: [
+                { letter: "A", text: "Le 15 (SAMU)" },
+                { letter: "B", text: "Le 18 (Pompiers)" },
+                { letter: "C", text: "Le 112 (numéro d'urgence européen)" },
+                { letter: "D", text: "Le 118" }
+            ],
+            correct: ["A", "B", "C"],
+            explanation: "Le 15, le 18 et le 112 (gratuit, y compris depuis un mobile sans crédit) permettent d'alerter les secours."
+        },
+
+        // 7. Prendre et quitter son véhicule
+        {
+            theme: "Arrêt et stationnement",
+            icon: "🦺",
+            question: "Où doit se trouver le gilet de haute visibilité avant de quitter le véhicule en cas de panne ?",
+            options: [
+                { letter: "A", text: "Dans l'habitacle, accessible avant de sortir" },
+                { letter: "B", text: "Uniquement dans le coffre" },
+                { letter: "C", text: "Dans la boîte à gants de la voiture d'à côté" },
+                { letter: "D", text: "Il n'est obligatoire que sur autoroute" }
+            ],
+            correct: ["A"],
+            explanation: "Le gilet doit être gardé à portée de main dans l'habitacle pour pouvoir l'enfiler avant de poser le pied sur la chaussée."
+        },
+        {
+            theme: "Arrêt et stationnement",
+            icon: "🅿️",
+            question: "Le stationnement est interdit :",
+            options: [
+                { letter: "A", text: "Sur un passage piéton" },
+                { letter: "B", text: "Devant une bouche d'incendie" },
+                { letter: "C", text: "Sur une place de stationnement matérialisée libre" },
+                { letter: "D", text: "Sur une piste cyclable" }
+            ],
+            correct: ["A", "B", "D"],
+            explanation: "Il est interdit de stationner sur les passages piétons, pistes cyclables ou devant les bouches d'incendie."
+        },
+        {
+            theme: "Arrêt et stationnement",
+            icon: "🚪",
+            question: "Avant d'ouvrir sa portière pour descendre côté circulation, il faut :",
+            options: [
+                { letter: "A", text: "Contrôler dans le rétroviseur et l'angle mort" },
+                { letter: "B", text: "Ouvrir d'un coup sans regarder" },
+                { letter: "C", text: "Vérifier qu'aucun cycliste ou véhicule n'arrive" },
+                { letter: "D", text: "Klaxonner" }
+            ],
+            correct: ["A", "C"],
+            explanation: "Ouvrir une portière sans regarder peut provoquer un accident grave avec un cycliste ou un deux-roues."
+        },
+
+        // 8. La mécanique et les équipements
+        {
+            theme: "Mécanique et équipements",
+            icon: "🛞",
+            question: "Quelle est la profondeur minimale légale des sculptures d'un pneu ?",
+            options: [
+                { letter: "A", text: "1,6 mm" },
+                { letter: "B", text: "3,0 mm" },
+                { letter: "C", text: "0,8 mm" },
+                { letter: "D", text: "4,0 mm" }
+            ],
+            correct: ["A"],
+            explanation: "Les témoins d'usure des rainures principales sont à 1,6 mm."
+        },
+        {
+            theme: "Mécanique et équipements",
+            icon: "💡",
+            question: "Quand doit-on allumer les feux de croisement ?",
+            options: [
+                { letter: "A", text: "La nuit" },
+                { letter: "B", text: "Par temps de pluie, de neige ou de brouillard" },
+                { letter: "C", text: "Uniquement en marche arrière" },
+                { letter: "D", text: "Jamais en ville" }
+            ],
+            correct: ["A", "B"],
+            explanation: "Les feux de croisement s'utilisent la nuit et par visibilité réduite (pluie, neige, brouillard)."
+        },
+        {
+            theme: "Mécanique et équipements",
+            icon: "🔴",
+            question: "À quoi servent les feux de brouillard arrière ?",
+            options: [
+                { letter: "A", text: "À être mieux vu de loin par brouillard ou chute de neige" },
+                { letter: "B", text: "À éclairer la route à 200 mètres devant soi" },
+                { letter: "C", text: "À signaler qu'on tourne à gauche" },
+                { letter: "D", text: "À remplacer les feux stop" }
+            ],
+            correct: ["A"],
+            explanation: "Le feu arrière de brouillard est puissant et sert à se signaler par brouillard ou neige ; il ne faut pas l'utiliser sous simple pluie pour ne pas éblouir."
+        },
+
+        // 9. La sécurité du passager et du véhicule
+        {
+            theme: "Sécurité des passagers",
+            icon: "👶",
+            question: "Jusqu'à quel âge un enfant doit-il être installé dans un dispositif de retenue homologué ?",
+            options: [
+                { letter: "A", text: "6 ans" },
+                { letter: "B", text: "8 ans" },
+                { letter: "C", text: "10 ans" },
+                { letter: "D", text: "12 ans" }
+            ],
+            correct: ["C"],
+            explanation: "Un enfant doit voyager dans un dispositif de retenue homologué adapté jusqu'à 10 ans (sauf exceptions prévues par le Code)."
+        },
+        {
+            theme: "Sécurité des passagers",
+            icon: "🔒",
+            question: "Le port de la ceinture de sécurité est obligatoire :",
+            options: [
+                { letter: "A", text: "Pour le conducteur uniquement" },
+                { letter: "B", text: "Pour tous les occupants du véhicule disposant d'une ceinture" },
+                { letter: "C", text: "Uniquement sur autoroute" },
+                { letter: "D", text: "Uniquement à l'avant" }
+            ],
+            correct: ["B"],
+            explanation: "Chaque passager à bord doit porter sa ceinture de sécurité (une ceinture par personne)."
+        },
+
+        // 10. L'environnement
+        {
+            theme: "Environnement",
+            icon: "🌱",
+            question: "Quelle attitude favorise l'éco-conduite et réduit la consommation ?",
+            options: [
+                { letter: "A", text: "Passer les vitesses tôt sans faire monter inutilement le régime moteur" },
+                { letter: "B", text: "Anticiper les ralentissements et utiliser le frein moteur" },
+                { letter: "C", text: "Laisser tourner le moteur à l'arrêt plusieurs minutes" },
+                { letter: "D", text: "Rouler avec des pneus sous-gonflés" }
+            ],
+            correct: ["A", "B"],
+            explanation: "Passer les rapports tôt, anticiper et garder une bonne pression des pneus réduisent la consommation et les émissions."
+        },
+        {
+            theme: "Environnement",
+            icon: "🔋",
+            question: "Pour limiter l'impact environnemental de ses déplacements au quotidien, on peut :",
+            options: [
+                { letter: "A", text: "Privilégier la marche, le vélo ou les transports en commun sur les petits trajets" },
+                { letter: "B", text: "Pratiquer le covoiturage" },
+                { letter: "C", text: "Garder un coffre de toit vide en permanence" },
+                { letter: "D", text: "Freiner au dernier moment" }
+            ],
+            correct: ["A", "B"],
+            explanation: "Les mobilités douces, les transports en commun et le covoiturage réduisent le trafic et les émissions ; un coffre de toit vide augmente la traînée aérodynamique."
+        }
+    ];
+
+    const BATCH_SIZE = 10;
+
+    let deck = [];
+    let currentIndex = 0;
+    let selectedAnswers = [];
+    let score = 0;
+    let answeredCount = 0;
+    let isAnswered = false;
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function startNewSession() {
+        deck = shuffleArray(questionsDB);
+        currentIndex = 0;
+        score = 0;
+        answeredCount = 0;
+        isAnswered = false;
+        selectedAnswers = [];
+
+        document.getElementById("checkpoint-screen").style.display = "none";
+        document.getElementById("result-screen").style.display = "none";
+        document.getElementById("quiz-screen").style.display = "block";
+        updateCounters();
+        loadQuestion();
+    }
+
+    function updateCounters() {
+        document.getElementById("answered-counter").innerText = `${answeredCount} / ${deck.length} répondues`;
+        const pct = (answeredCount / deck.length) * 100;
+        document.getElementById("progress").style.width = `${pct}%`;
+    }
+
+    function loadQuestion() {
+        isAnswered = false;
+        selectedAnswers = [];
+        const q = deck[currentIndex];
+
+        document.getElementById("question-step").innerText = `Question ${currentIndex + 1} sur ${deck.length}`;
+        document.getElementById("question-topic").innerText = q.theme;
+        document.getElementById("question-icon").innerText = q.icon;
+        document.getElementById("question-text").innerText = q.question;
+
+        const expBox = document.getElementById("explanation-box");
+        expBox.style.display = "none";
+        expBox.innerHTML = "";
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        q.options.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.id = `btn-${opt.letter}`;
+            btn.innerHTML = `<span class="letter-badge">${opt.letter}</span> <span>${opt.text}</span>`;
+            btn.onclick = () => toggleOption(opt.letter);
+            optionsContainer.appendChild(btn);
+        });
+
+        const submitBtn = document.getElementById("submit-btn");
+        submitBtn.innerText = "Valider mes réponses";
+    }
+
+    function toggleOption(letter) {
+        if (isAnswered) return;
+        const btn = document.getElementById(`btn-${letter}`);
+        if (selectedAnswers.includes(letter)) {
+            selectedAnswers = selectedAnswers.filter(x => x !== letter);
+            btn.classList.remove("selected");
+        } else {
+            selectedAnswers.push(letter);
+            btn.classList.add("selected");
+        }
+    }
+
+    function handleAction() {
+        if (!isAnswered) {
+            if (selectedAnswers.length === 0) {
+                alert("Choisis au moins une réponse (A, B, C ou D) avant de valider.");
+                return;
+            }
+            validateAnswer();
+        } else {
+            currentIndex++;
+
+            // Fin de toutes les questions disponibles
+            if (currentIndex >= deck.length) {
+                showResults();
+                return;
+            }
+
+            // Pause tous les 10 questions
+            if (answeredCount % BATCH_SIZE === 0) {
+                showCheckpoint();
+            } else {
+                loadQuestion();
+            }
+        }
+    }
+
+    function validateAnswer() {
+        isAnswered = true;
+        answeredCount++;
+        const q = deck[currentIndex];
+
+        const sortedSel = [...selectedAnswers].sort();
+        const sortedCor = [...q.correct].sort();
+        const isCorrect = JSON.stringify(sortedSel) === JSON.stringify(sortedCor);
+
+        if (isCorrect) score++;
+        updateCounters();
+
+        q.options.forEach(opt => {
+            const btn = document.getElementById(`btn-${opt.letter}`);
+            btn.disabled = true;
+            btn.classList.remove("selected");
+
+            if (q.correct.includes(opt.letter)) {
+                btn.classList.add("correct");
+            } else if (selectedAnswers.includes(opt.letter)) {
+                btn.classList.add("wrong");
+            }
+        });
+
+        const expBox = document.getElementById("explanation-box");
+        expBox.innerHTML = `<strong>${isCorrect ? "✅ Bonne réponse !" : "❌ Mauvaise réponse."}</strong><br>${q.explanation}`;
+        expBox.style.display = "block";
+
+        const submitBtn = document.getElementById("submit-btn");
+        submitBtn.innerText = (currentIndex + 1 < deck.length) ? "Question suivante ➡️" : "Voir mon bilan 🏆";
+    }
+
+    function showCheckpoint() {
+        const remaining = deck.length - currentIndex;
+        document.getElementById("quiz-screen").style.display = "none";
+        document.getElementById("checkpoint-screen").style.display = "block";
+        document.getElementById("checkpoint-title").innerText = `Tu viens de faire ${answeredCount} questions !`;
+        document.getElementById("checkpoint-desc").innerText =
+            `Score actuel : ${score}/${answeredCount}. Il reste encore ${remaining} question(s) dans cette série aléatoire. Veux-tu continuer ou arrêter ici ?`;
+    }
+
+    function continueQuiz() {
+        document.getElementById("checkpoint-screen").style.display = "none";
+        document.getElementById("quiz-screen").style.display = "block";
+        loadQuestion();
+    }
+
+    function showResults() {
+        document.getElementById("progress").style.width = "100%";
+        document.getElementById("quiz-screen").style.display = "none";
+        document.getElementById("checkpoint-screen").style.display = "none";
+        document.getElementById("result-screen").style.display = "block";
+
+        const total = answeredCount > 0 ? answeredCount : deck.length;
+        document.getElementById("final-score").innerText = `${score}/${total}`;
+
+        const ratio = total > 0 ? score / total : 0;
+        const msgEl = document.getElementById("result-message");
+        const detEl = document.getElementById("result-detail");
+
+        if (ratio >= 0.875) {
+            msgEl.innerText = "Super niveau ! Tu es au-dessus du seuil de réussite.";
+        } else if (ratio >= 0.5) {
+            msgEl.innerText = "Bon début ! Continue à t'entraîner.";
+        } else {
+            msgEl.innerText = "Encore un peu d'entraînement et ça va venir !";
+        }
+
+        detEl.innerText = `Tu as répondu à ${total} question(s) sur ${deck.length} au total dans cette session.`;
+    }
+
+    startNewSession();
+</script>
+
+</body>
+</html>
