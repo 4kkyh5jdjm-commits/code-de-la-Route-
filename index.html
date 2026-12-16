@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code de la Route - Entraînement 100% Gratuit</title>
+    <title>Code de la Route - 100% Gratuit</title>
     <style>
         * {
             box-sizing: border-box;
@@ -19,28 +19,37 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 15px;
         }
 
         .container {
             background-color: #1e293b;
             border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            max-width: 700px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            max-width: 760px;
             width: 100%;
             overflow: hidden;
             border: 1px solid #334155;
         }
 
         header {
-            background-color: #2563eb;
-            padding: 20px;
-            text-align: center;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         header h1 {
-            font-size: 1.5rem;
-            letter-spacing: 0.5px;
+            font-size: 1.3rem;
+        }
+
+        .theme-badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
         }
 
         .progress-bar {
@@ -72,13 +81,15 @@
         .image-box {
             background-color: #0f172a;
             border-radius: 12px;
-            height: 220px;
+            height: 280px;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             margin-bottom: 20px;
             border: 2px solid #334155;
             overflow: hidden;
+            position: relative;
         }
 
         .image-box img {
@@ -87,10 +98,29 @@
             object-fit: cover;
         }
 
+        .fallback-visual {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .fallback-icon {
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+        }
+
+        .fallback-label {
+            color: #94a3b8;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
         .question-text {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             margin-bottom: 20px;
             line-height: 1.5;
+            font-weight: 500;
         }
 
         .options-grid {
@@ -100,9 +130,12 @@
             margin-bottom: 20px;
         }
 
-        @media (max-width: 500px) {
+        @media (max-width: 550px) {
             .options-grid {
                 grid-template-columns: 1fr;
+            }
+            .image-box {
+                height: 200px;
             }
         }
 
@@ -110,9 +143,9 @@
             background-color: #334155;
             border: 2px solid #475569;
             border-radius: 10px;
-            padding: 15px;
+            padding: 14px;
             color: white;
-            font-size: 1rem;
+            font-size: 0.98rem;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -141,10 +174,11 @@
         }
 
         .letter-badge {
-            background-color: rgba(0, 0, 0, 0.3);
+            background-color: rgba(0, 0, 0, 0.35);
             padding: 5px 10px;
             border-radius: 6px;
             font-weight: bold;
+            flex-shrink: 0;
         }
 
         .explanation {
@@ -155,6 +189,7 @@
             margin-bottom: 20px;
             display: none;
             line-height: 1.5;
+            font-size: 0.95rem;
         }
 
         .action-btn {
@@ -181,8 +216,8 @@
         }
 
         .score-circle {
-            width: 120px;
-            height: 120px;
+            width: 130px;
+            height: 130px;
             border-radius: 50%;
             background-color: #2563eb;
             display: flex;
@@ -191,6 +226,7 @@
             font-size: 2rem;
             font-weight: bold;
             margin: 0 auto 20px;
+            border: 4px solid #38bdf8;
         }
     </style>
 </head>
@@ -198,7 +234,8 @@
 
 <div class="container">
     <header>
-        <h1>🚦 Code de la Route - Gratuit</h1>
+        <h1>🚦 Code de la Route Gratuit</h1>
+        <span class="theme-badge" id="theme-badge">Thème</span>
     </header>
     <div class="progress-bar">
         <div class="progress-fill" id="progress"></div>
@@ -207,21 +244,15 @@
     <!-- Écran du Quiz -->
     <div class="quiz-body" id="quiz-screen">
         <div class="question-header">
-            <span id="question-number">Question 1 / 5</span>
-            <span id="multi-hint">Une ou plusieurs réponses</span>
+            <span id="question-number">Question 1 / 20</span>
+            <span>Une ou plusieurs réponses</span>
         </div>
 
-        <div class="image-box" id="image-container">
-            <!-- L'image s'affiche ici -->
-        </div>
+        <div class="image-box" id="image-container"></div>
 
-        <div class="question-text" id="question-text">
-            Chargement de la question...
-        </div>
+        <div class="question-text" id="question-text"></div>
 
-        <div class="options-grid" id="options-container">
-            <!-- Les boutons A, B, C, D s'affichent ici -->
-        </div>
+        <div class="options-grid" id="options-container"></div>
 
         <div class="explanation" id="explanation-box"></div>
 
@@ -230,74 +261,92 @@
 
     <!-- Écran de Résultat -->
     <div class="result-screen" id="result-screen">
-        <div class="score-circle" id="final-score">0/5</div>
-        <h2 id="result-message" style="margin-bottom: 10px;">Bien joué !</h2>
-        <p style="color: #94a3b8; margin-bottom: 25px;">Les questions seront mélangées si tu relances une partie.</p>
-        <button class="action-btn" onclick="startQuiz()">🔄 Nouvelle série aléatoire</button>
+        <div class="score-circle" id="final-score">0/20</div>
+        <h2 id="result-message" style="margin-bottom: 10px;"></h2>
+        <p style="color: #94a3b8; margin-bottom: 25px;">Les questions sont mélangées aléatoirement à chaque nouvelle série.</p>
+        <button class="action-btn" onclick="startQuiz()">🔄 Recommencer une série aléatoire</button>
     </div>
 </div>
 
 <script>
-    // BASE DE DONNÉES DES QUESTIONS
-    // Tu peux ajouter autant de questions que tu veux en copiant un bloc { ... }
+    // BASE DE DONNÉES COMPLÈTE (10 THÈMES OFFICIELS DU CODE DE LA ROUTE)
     const questionsDB = [
+        // --- LES 4 SITUATIONS AVEC TES PHOTOS GÉNÉRÉES ---
         {
-            question: "À l'approche de ce panneau, que dois-je faire ?",
-            // Dessin intégré d'un panneau STOP
-            svg: `<svg width="160" height="160" viewBox="0 0 100 100">
-                    <polygon points="30,5 70,5 95,30 95,70 70,95 30,95 5,70 5,30" fill="#dc2626" stroke="white" stroke-width="3"/>
-                    <text x="50" y="58" font-family="Arial" font-weight="bold" font-size="24" fill="white" text-anchor="middle">STOP</text>
-                  </svg>`,
+            theme: "Circulation",
+            img: "stop.jpg",
+            icon: "🛑",
+            question: "À cette intersection avec panneau STOP, que dois-je faire ?",
             options: [
-                { letter: "A", text: "Marquer un arrêt absolu à la limite de la chaussée" },
+                { letter: "A", text: "Marquer un arrêt absolu à la limite de la ligne blanche" },
                 { letter: "B", text: "Ralentir seulement s'il n'y a personne" },
                 { letter: "C", text: "Céder le passage à gauche et à droite" },
-                { letter: "D", text: "Klaxonner avant de passer" }
+                { letter: "D", text: "M'arrêter uniquement à hauteur du panneau" }
             ],
-            correct: ["A", "C"], // Deux bonnes réponses !
-            explanation: "Le panneau STOP impose un arrêt absolu (les roues doivent être complètement immobilisées) et de céder le passage aux véhicules venant de gauche et de droite."
+            correct: ["A", "C"],
+            explanation: "Le panneau STOP impose l'immobilisation complète des roues à la ligne blanche transversale, puis de céder le passage à gauche et à droite."
         },
         {
-            question: "Ce feu passe au jaune fixe. Quelle est la bonne attitude ?",
-            // Dessin intégré d'un feu tricolore jaune
-            svg: `<svg width="100" height="180" viewBox="0 0 60 120">
-                    <rect x="10" y="5" width="40" height="110" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-                    <circle cx="30" cy="25" r="12" fill="#450a0a"/>
-                    <circle cx="30" cy="60" r="12" fill="#facc15"/>
-                    <circle cx="30" cy="95" r="12" fill="#052e16"/>
-                  </svg>`,
+            theme: "Circulation",
+            img: "feu-jaune.jpg",
+            icon: "🚦",
+            question: "Le feu passe au jaune fixe devant moi. Quelle est la bonne attitude ?",
             options: [
-                { letter: "A", text: "J'accélère pour passer avant le rouge" },
+                { letter: "A", text: "J'accélère pour franchir le carrefour avant le rouge" },
                 { letter: "B", text: "Je m'arrête si je peux le faire en sécurité" },
-                { letter: "C", text: "Je passe uniquement si un véhicule me colle de trop près" },
-                { letter: "D", text: "Je m'arrête dans tous les cas, même en pilant" }
+                { letter: "C", text: "Je passe uniquement si un véhicule me suit de trop près" },
+                { letter: "D", text: "Je pile brusquement quoi qu'il arrive" }
             ],
-            correct: ["B", "C"], // Deux bonnes réponses !
-            explanation: "Le feu jaune annonce le feu rouge. Il faut s'arrêter, sauf si l'arrêt présente un danger (par exemple si une voiture vous colle de très près derrière)."
+            correct: ["B", "C"],
+            explanation: "Le feu jaune annonce le rouge. L'arrêt est obligatoire sauf s'il présente un danger (par exemple un véhicule qui vous colle de trop près)."
         },
         {
-            question: "Ce panneau indique :",
-            // Dessin intégré d'un sens interdit
-            svg: `<svg width="160" height="160" viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="45" fill="#dc2626" stroke="white" stroke-width="3"/>
-                    <rect x="18" y="42" width="64" height="16" fill="white"/>
-                  </svg>`,
+            theme: "Circulation",
+            img: "rond-point.jpg",
+            icon: "🔄",
+            question: "J'aborde ce carrefour à sens giratoire. Quelle est la règle ?",
             options: [
-                { letter: "A", text: "Une rue à sens interdit" },
-                { letter: "B", text: "Une interdiction de stationner" },
-                { letter: "C", text: "Une voie sans issue" },
-                { letter: "D", text: "Une route barrée pour travaux" }
+                { letter: "A", text: "J'ai la priorité sur les véhicules déjà engagés" },
+                { letter: "B", text: "Je cède le passage aux usagers venant de ma gauche" },
+                { letter: "C", text: "Je dois marquer un arrêt obligatoire même s'il n'y a personne" },
+                { letter: "D", text: "Je mets mon clignotant à gauche si je vais tout droit" }
             ],
-            correct: ["A"], // Une seule bonne réponse
-            explanation: "Ce panneau rond rouge avec une barre blanche horizontale signifie 'Sens interdit à tout véhicule'."
+            correct: ["B"],
+            explanation: "Avec le panneau 'Cédez le passage' à l'entrée d'un sens giratoire, la priorité appartient aux véhicules déjà engagés sur l'anneau (venant de la gauche)."
         },
         {
-            question: "En tant que jeune conducteur (permis probatoire), quelle est ma vitesse maximale sur autoroute par temps sec ?",
-            // Dessin intégré d'un panneau limitation 110
-            svg: `<svg width="160" height="160" viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="45" fill="white" stroke="#dc2626" stroke-width="10"/>
-                    <text x="50" y="60" font-family="Arial" font-weight="bold" font-size="30" fill="#0f172a" text-anchor="middle">110</text>
-                  </svg>`,
+            theme: "Autres usagers",
+            img: "pieton.jpg",
+            icon: "🚶",
+            question: "Ce piéton attend au bord du trottoir devant le passage piéton :",
+            options: [
+                { letter: "A", text: "Je passe avant lui car il n'est pas encore sur la chaussée" },
+                { letter: "B", text: "Je ralentis et je m'arrête pour le laisser traverser" },
+                { letter: "C", text: "Je klaxonne pour lui signaler mon arrivée" },
+                { letter: "D", text: "Je risque un retrait de 6 points si je ne lui cède pas le passage" }
+            ],
+            correct: ["B", "D"],
+            explanation: "Dès qu'un piéton manifeste l'intention de traverser, le conducteur doit lui céder le passage. Le non-respect entraîne un retrait de 6 points."
+        },
+
+        // --- THÈME 1 : LA CIRCULATION ROUTIÈRE ---
+        {
+            theme: "Circulation",
+            icon: "↔️",
+            question: "Sur une route à double sens sans panneau particulier, quelle est la vitesse maximale autorisée hors agglomération ?",
+            options: [
+                { letter: "A", text: "80 km/h" },
+                { letter: "B", text: "90 km/h" },
+                { letter: "C", text: "100 km/h" },
+                { letter: "D", text: "110 km/h" }
+            ],
+            correct: ["A"],
+            explanation: "Depuis 2018, la vitesse maximale sur les routes bidirectionnelles sans séparateur central est limitée à 80 km/h (sauf dérogation locale signalée à 90 km/h)."
+        },
+        {
+            theme: "Circulation",
+            icon: "🌧️",
+            question: "Par temps de pluie, quelle est la vitesse maximale sur autoroute ?",
             options: [
                 { letter: "A", text: "130 km/h" },
                 { letter: "B", text: "110 km/h" },
@@ -305,178 +354,56 @@
                 { letter: "D", text: "90 km/h" }
             ],
             correct: ["B"],
-            explanation: "En période probatoire, la vitesse maximale sur autoroute est limitée à 110 km/h au lieu de 130 km/h."
+            explanation: "En cas de pluie ou de précipitations, la vitesse sur autoroute est abaissée de 130 km/h à 110 km/h pour tous les conducteurs."
+        },
+
+        // --- THÈME 2 : LE CONDUCTEUR ---
+        {
+            theme: "Conducteur",
+            icon: "🍷",
+            question: "Quel est le taux d'alcoolémie maximal autorisé pour un jeune conducteur en permis probatoire ?",
+            options: [
+                { letter: "A", text: "0,5 g/L de sang" },
+                { letter: "B", text: "0,2 g/L de sang (soit 0 verre)" },
+                { letter: "C", text: "0,8 g/L de sang" },
+                { letter: "D", text: "0,1 g/L de sang" }
+            ],
+            correct: ["B"],
+            explanation: "En permis probatoire, la limite est fixée à 0,2 g/L de sang (0,10 mg/L d'air expiré), ce qui correspond à zéro verre d'alcool."
         },
         {
-            question: "Sur autoroute, la bande d'arrêt d'urgence sert à :",
-            // Dessin simple route + BAU
-            svg: `<svg width="240" height="140" viewBox="0 0 240 140">
-                    <rect x="0" y="0" width="240" height="140" fill="#334155"/>
-                    <line x1="60" y1="0" x2="60" y2="140" stroke="white" stroke-width="4" stroke-dasharray="20,10"/>
-                    <line x1="150" y1="0" x2="150" y2="140" stroke="white" stroke-width="3" stroke-dasharray="10,15"/>
-                    <text x="30" y="75" font-family="Arial" font-size="12" fill="#facc15" text-anchor="middle" transform="rotate(-90 30,75)">B.A.U</text>
-                  </svg>`,
+            theme: "Conducteur",
+            icon: "📱",
+            question: "Tenir son téléphone en main en conduisant entraîne :",
             options: [
-                { letter: "A", text: "Doubler en cas d'embouteillage" },
-                { letter: "B", text: "S'arrêter en cas de panne grave ou malaise" },
-                { letter: "C", text: "Passer un appel téléphonique" },
-                { letter: "D", text: "Laisser passer les véhicules d'urgence (pompiers, SAMU)" }
+                { letter: "A", text: "Un retrait de 3 points sur le permis" },
+                { letter: "B", text: "Une amende forfaitaire de 135 €" },
+                { letter: "C", text: "Un retrait de 1 point uniquement" },
+                { letter: "D", text: "Aucune sanction si je suis arrêté à un feu rouge" }
             ],
-            correct: ["B", "D"],
-            explanation: "La bande d'arrêt d'urgence est strictement réservée aux pannes, malaises ou aux véhicules prioritaires. Téléphoner dessus est interdit et très dangereux."
-        }
-    ];
+            correct: ["A", "B"],
+            explanation: "L'usage du téléphone tenu en main au volant (même à l'arrêt dans la circulation ou au feu rouge) est sanctionné de 3 points et 135 € d'amende."
+        },
+        {
+            theme: "Conducteur",
+            icon: "📏",
+            question: "À 90 km/h, quelle est approximativement la distance d'arrêt sur route sèche ?",
+            options: [
+                { letter: "A", text: "Environ 45 mètres" },
+                { letter: "B", text: "Environ 81 mètres" },
+                { letter: "C", text: "Environ 120 mètres" },
+                { letter: "D", text: "Environ 25 mètres" }
+            ],
+            correct: ["B"],
+            explanation: "Calcul rapide : on multiplie le chiffre des dizaines par lui-même : 9 x 9 = 81 mètres (distance de réaction + distance de freinage)."
+        },
 
-    let shuffledQuestions = [];
-    let currentIndex = 0;
-    let selectedAnswers = [];
-    let score = 0;
-    let isAnswered = false;
-
-    // Fonction pour mélanger un tableau (Algorithme de Fisher-Yates)
-    function shuffleArray(array) {
-        const copy = [...array];
-        for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
-    }
-
-    function startQuiz() {
-        shuffledQuestions = shuffleArray(questionsDB);
-        currentIndex = 0;
-        score = 0;
-        document.getElementById("result-screen").style.display = "none";
-        document.getElementById("quiz-screen").style.display = "block";
-        loadQuestion();
-    }
-
-    function loadQuestion() {
-        isAnswered = false;
-        selectedAnswers = [];
-        const q = shuffledQuestions[currentIndex];
-
-        // Mise à jour barre de progression et numéro
-        document.getElementById("question-number").innerText = `Question ${currentIndex + 1} / ${shuffledQuestions.length}`;
-        const progressPercent = ((currentIndex) / shuffledQuestions.length) * 100;
-        document.getElementById("progress").style.width = `${progressPercent}%`;
-
-        // Affichage image (SVG ou image classique si tu ajoutes une propriété 'img')
-        const imgContainer = document.getElementById("image-container");
-        if (q.img) {
-            imgContainer.innerHTML = `<img src="${q.img}" alt="Situation de conduite">`;
-        } else {
-            imgContainer.innerHTML = q.svg;
-        }
-
-        // Texte de la question
-        document.getElementById("question-text").innerText = q.question;
-
-        // Cacher l'explication
-        const expBox = document.getElementById("explanation-box");
-        expBox.style.display = "none";
-
-        // Boutons A, B, C, D
-        const optionsContainer = document.getElementById("options-container");
-        optionsContainer.innerHTML = "";
-
-        q.options.forEach(opt => {
-            const btn = document.createElement("button");
-            btn.className = "option-btn";
-            btn.id = `btn-${opt.letter}`;
-            btn.innerHTML = `<span class="letter-badge">${opt.letter}</span> <span>${opt.text}</span>`;
-            btn.onclick = () => toggleOption(opt.letter);
-            optionsContainer.appendChild(btn);
-        });
-
-        document.getElementById("submit-btn").innerText = "Valider mes réponses";
-    }
-
-    function toggleOption(letter) {
-        if (isAnswered) return; // Bloque le clic après validation
-
-        const btn = document.getElementById(`btn-${letter}`);
-        if (selectedAnswers.includes(letter)) {
-            selectedAnswers = selectedAnswers.filter(item => item !== letter);
-            btn.classList.remove("selected");
-        } else {
-            selectedAnswers.push(letter);
-            btn.classList.add("selected");
-        }
-    }
-
-    function handleAction() {
-        if (!isAnswered) {
-            if (selectedAnswers.length === 0) {
-                alert("Sélectionne au moins une réponse (A, B, C ou D) avant de valider !");
-                return;
-            }
-            validateAnswer();
-        } else {
-            currentIndex++;
-            if (currentIndex < shuffledQuestions.length) {
-                loadQuestion();
-            } else {
-                showResults();
-            }
-        }
-    }
-
-    function validateAnswer() {
-        isAnswered = true;
-        const q = shuffledQuestions[currentIndex];
-
-        // Vérifier si les tableaux correspondent exactement
-        const sortedSelected = [...selectedAnswers].sort();
-        const sortedCorrect = [...q.correct].sort();
-        const isCorrect = JSON.stringify(sortedSelected) === JSON.stringify(sortedCorrect);
-
-        if (isCorrect) score++;
-
-        // Colorier les boutons
-        q.options.forEach(opt => {
-            const btn = document.getElementById(`btn-${opt.letter}`);
-            btn.disabled = true;
-            btn.classList.remove("selected");
-
-            if (q.correct.includes(opt.letter)) {
-                btn.classList.add("correct");
-            } else if (selectedAnswers.includes(opt.letter)) {
-                btn.classList.add("wrong");
-            }
-        });
-
-        // Afficher l'explication
-        const expBox = document.getElementById("explanation-box");
-        expBox.innerHTML = `<strong>${isCorrect ? "✅ Bonne réponse !" : "❌ Mauvaise réponse."}</strong><br>${q.explanation}`;
-        expBox.style.display = "block";
-
-        // Changer le texte du bouton principal
-        const submitBtn = document.getElementById("submit-btn");
-        submitBtn.innerText = (currentIndex + 1 < shuffledQuestions.length) ? "Question suivante ➡️" : "Voir mon score 🏆";
-    }
-
-    function showResults() {
-        document.getElementById("progress").style.width = "100%";
-        document.getElementById("quiz-screen").style.display = "none";
-        document.getElementById("result-screen").style.display = "block";
-
-        document.getElementById("final-score").innerText = `${score}/${shuffledQuestions.length}`;
-        const msg = document.getElementById("result-message");
-        
-        if (score === shuffledQuestions.length) {
-            msg.innerText = "Sans faute ! Tu es prêt pour l'examen ! 🚗💨";
-        } else if (score >= shuffledQuestions.length / 2) {
-            msg.innerText = "Pas mal ! Continue à t'entraîner.";
-        } else {
-            msg.innerText = "Il faut encore réviser un peu, relance une série !";
-        }
-    }
-
-    // Lancer le jeu au chargement de la page
-    startQuiz();
-</script>
-
-</body>
-</html>
+        // --- THÈME 3 : LA ROUTE ---
+        {
+            theme: "La Route",
+            icon: "🌫️",
+            question: "Par temps de brouillard épais (visibilité inférieure à 50 mètres), quelle est la vitesse maximale partout (même sur autoroute) ?",
+            options: [
+                { letter: "A", text: "90 km/h" },
+                { letter: "B", text: "70 km/h" },
+                { letter: "
